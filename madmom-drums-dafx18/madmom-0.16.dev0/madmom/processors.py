@@ -23,7 +23,7 @@ import multiprocessing as mp
 
 import numpy as np
 
-from collections import MutableSequence
+from collections.abc import MutableSequence
 
 
 class Processor(object):
