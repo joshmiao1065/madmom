@@ -12,7 +12,7 @@ from __future__ import absolute_import, division, print_function
 import numpy as np
 from ..processors import Processor
 
-FILTER_DTYPE = float32
+FILTER_DTYPE = float
 A4 = 440.
 
 
