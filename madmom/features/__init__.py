@@ -59,11 +59,11 @@ class Activations(np.ndarray):
     # pylint: disable=super-init-not-called
     # pylint: disable=attribute-defined-outside-init
 
-    def __init__(self, data, fps=None, sep=None, dtype=np.float32):
+    def __init__(self, data, fps=None, sep=None, dtype=float):
         # this method is for documentation purposes only
         pass
 
-    def __new__(cls, data, fps=None, sep=None, dtype=np.float32):
+    def __new__(cls, data, fps=None, sep=None, dtype=float):
         import io
 
         # check the type of the given data

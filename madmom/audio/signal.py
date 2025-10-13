@@ -94,7 +94,7 @@ def adjust_gain(signal, gain):
     # convert the gain in dB to a scaling factor
     gain = np.power(np.sqrt(10.), 0.1 * gain)
     # prevent overflow and clipping
-    if gain > 1 and np.issubdtype(signal.dtype, np.int):
+    if gain > 1 and np.issubdtype(signal.dtype, int):
         raise ValueError('positive gain adjustments are only supported for '
                          'float dtypes.')
     # Note: np.asanyarray returns the signal's ndarray subclass
@@ -147,7 +147,7 @@ def normalize(signal):
     -----
     Signals with float dtypes cover the range [-1, +1], signals with integer
     dtypes will cover the maximally possible range, e.g. [-32768, 32767] for
-    np.int16.
+    int.
 
     The signal is returned with the same dtype, thus rounding errors may occur
     with integer dtypes.
@@ -155,11 +155,11 @@ def normalize(signal):
     """
     # scaling factor to be applied
     scaling = float(np.max(np.abs(signal)))
-    if np.issubdtype(signal.dtype, np.int):
-        if signal.dtype in (np.int16, np.int32):
+    if np.issubdtype(signal.dtype, int):
+        if signal.dtype in (int, int):
             scaling /= np.iinfo(signal.dtype).max
         else:
-            raise ValueError('only float and np.int16/32 dtypes supported, '
+            raise ValueError('only float and int/32 dtypes supported, '
                              'not %s.' % signal.dtype)
     # Note: np.asanyarray returns the signal's ndarray subclass
     return np.asanyarray(signal / scaling, dtype=signal.dtype)
@@ -255,7 +255,7 @@ def resample(signal, sample_rate, **kwargs):
     return Signal(signal, sample_rate=sample_rate)
 
 
-def rescale(signal, dtype=np.float32):
+def rescale(signal, dtype=float):
     """
     Rescale the signal to range [-1, 1] and return as float dtype.
 
@@ -273,12 +273,12 @@ def rescale(signal, dtype=np.float32):
 
     """
     # allow only float dtypes
-    if not np.issubdtype(dtype, np.float):
+    if not np.issubdtype(dtype, float):
         raise ValueError('only float dtypes are supported, not %s.' % dtype)
     # float signals don't need rescaling
-    if np.issubdtype(signal.dtype, np.float):
+    if np.issubdtype(signal.dtype, float):
         return signal.astype(dtype)
-    elif np.issubdtype(signal.dtype, np.int):
+    elif np.issubdtype(signal.dtype, int):
         return signal.astype(dtype) / np.iinfo(signal.dtype).max
     else:
         # TODO: not sure if this can happen or not. Either add the
@@ -353,8 +353,8 @@ def energy(signal):
     if np.iscomplex(signal).any():
         signal = np.abs(signal)
     # Note: type conversion needed because of integer overflows
-    if signal.dtype != np.float:
-        signal = signal.astype(np.float)
+    if signal.dtype != float:
+        signal = signal.astype(float)
     # return energy
     return np.dot(signal.flatten(), signal.flatten())
 
@@ -723,7 +723,7 @@ class Signal(np.ndarray):
 
     Load an audio file with `float32` data type (i.e. rescale it to [-1, 1]):
 
-    >>> sig = Signal('tests/data/audio/sample.wav', dtype=np.float32)
+    >>> sig = Signal('tests/data/audio/sample.wav', dtype=float)
     >>> sig
     Signal([-0.07611, -0.0766 , ...,  0.01999,  0.0195 ], dtype=float32)
     >>> sig.dtype
@@ -1538,7 +1538,7 @@ class Stream(object):
     """
 
     def __init__(self, sample_rate=SAMPLE_RATE, num_channels=NUM_CHANNELS,
-                 dtype=np.float32, frame_size=FRAME_SIZE, hop_size=HOP_SIZE,
+                 dtype=float, frame_size=FRAME_SIZE, hop_size=HOP_SIZE,
                  fps=FPS, **kwargs):
         # import PyAudio here and not at the module level
         import pyaudio

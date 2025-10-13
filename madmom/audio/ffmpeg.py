@@ -384,7 +384,7 @@ def load_ffmpeg_file(filename, sample_rate=None, num_channels=None,
     dtype : numpy dtype, optional
         Numpy dtype to return the signal in (supports signed and unsigned
         8/16/32-bit integers, and single and double precision floats,
-        each in little or big endian). If 'None', np.int16 is used.
+        each in little or big endian). If 'None', int is used.
     cmd_decode : {'ffmpeg', 'avconv'}, optional
         Decoding command (defaults to ffmpeg, alternatively supports avconv).
     cmd_probe : {'ffprobe', 'avprobe'}, optional
@@ -400,7 +400,7 @@ def load_ffmpeg_file(filename, sample_rate=None, num_channels=None,
     """
     # set default dtype
     if dtype is None:
-        dtype = np.int16
+        dtype = int
     # ffmpeg output format
     fmt = _ffmpeg_fmt(dtype)
     # start and stop position

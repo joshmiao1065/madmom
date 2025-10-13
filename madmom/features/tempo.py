@@ -367,7 +367,7 @@ class TempoEstimationProcessor(Processor):
                                            max_bpm=self.max_bpm,
                                            num_tempi=None, fps=self.fps)
             # get the best state path by calling the viterbi algorithm
-            path, _ = dbn.hmm.viterbi(activations.astype(np.float32))
+            path, _ = dbn.hmm.viterbi(activations.astype(float))
             intervals = dbn.st.state_intervals[path]
             # get the counts of the bins
             bins = np.bincount(intervals, minlength=dbn.st.intervals.max() + 1)

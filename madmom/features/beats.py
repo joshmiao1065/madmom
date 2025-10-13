@@ -790,8 +790,8 @@ class CRFBeatDetectionProcessor(BeatTrackingProcessor):
         activations = smooth_signal(activations, act_smooth)
 
         # since the cython code uses memory views, we need to make sure that
-        # the activations are C-contiguous and of C-type float (np.float32)
-        contiguous_act = np.ascontiguousarray(activations, dtype=np.float32)
+        # the activations are C-contiguous and of C-type float (float)
+        contiguous_act = np.ascontiguousarray(activations, dtype=float)
         results = list(self.map(
             _process_crf, zip(it.repeat(contiguous_act), possible_intervals,
                               it.repeat(self.interval_sigma))))

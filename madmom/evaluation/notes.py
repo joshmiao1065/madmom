@@ -44,7 +44,7 @@ def load_notes(values):
     if isinstance(values, (list, np.ndarray)):
         # convert to numpy array if possible
         # Note: use array instead of asarray because of ndmin
-        return np.array(values, dtype=np.float, ndmin=2, copy=False)
+        return np.array(values, dtype=float, ndmin=2, copy=False)
     else:
         # try to load the data from file
         return np.loadtxt(values, ndmin=2)
@@ -123,8 +123,8 @@ def note_onset_evaluation(detections, annotations, window=WINDOW):
 
     """
     # make sure the arrays have the correct types and dimensions
-    detections = np.asarray(detections, dtype=np.float)
-    annotations = np.asarray(annotations, dtype=np.float)
+    detections = np.asarray(detections, dtype=float)
+    annotations = np.asarray(annotations, dtype=float)
     # check dimensions
     if detections.ndim != 2 or annotations.ndim != 2:
         raise ValueError('detections and annotations must be 2D arrays')

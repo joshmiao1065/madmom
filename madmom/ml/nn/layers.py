@@ -14,7 +14,7 @@ import numpy as np
 
 from .activations import linear, sigmoid, tanh
 
-NN_DTYPE = np.float32
+NN_DTYPE = float
 
 
 class Layer(object):
